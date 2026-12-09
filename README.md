@@ -1,21 +1,13 @@
-# 🛡️ mm
+# mm
 
-Sovereign Project: mm | Part of the Al-Wakra Fort Ecosystem.
+## Actual repository status
 
-## 🌟 Overview
-This repository is fully structured and integrated with the **JOJO Sovereign Nucleus** (`http://127.0.0.1:9379`) and **OmniRoute Fleet** (`http://127.0.0.1:20128`).
+**Configuration-only repository.** This repository contains documentation, GitHub Actions, ignore rules and an example environment file, but no runnable JOJO application, business-slot engine, tests of live integration or deployed service.
 
-## 🏢 5 Business Slots Support
-- Real Estate (`real_estate`)
-- Business Processing (`processing`)
-- Garage (`garage`)
-- Legal (`legal`)
-- Accounting (`accounting`)
 
-## ⚙️ Setup & Execution
-```bash
-# Standard setup
-cp .env.example .env
-```
 
-© 2026 Sovereign Al-Wakra Fort Ecosystem.
+## Integration requirements
+
+The localhost addresses in `.env.example` refer to the machine running a client, not automatically to BOSS or TITAN on another device. Setting `REAL_MODE=1` or `SLOT_ROUTING_ENABLED=1` does not implement a service. A real integration requires its own source code, an authenticated endpoint, deployment configuration and measured integration tests.
+
+Do not commit secrets or data. The CI below validates configuration/documentation only, **not** runtime availability.
