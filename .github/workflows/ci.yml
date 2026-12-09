@@ -1,13 +1,21 @@
-name: Sovereign CI Workflow
+name: Configuration repository checks
 on:
   push:
-    branches: [ main, master ]
+    branches: [main]
   pull_request:
-    branches: [ main, master ]
+    branches: [main]
+permissions:
+  contents: read
 jobs:
-  build-and-test:
+  check:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Verify Architecture
-      run: echo "Sovereign Repository Architecture Verified"
+      - uses: actions/checkout@v4
+      - name: Check documented configuration
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s .env.example
+          grep -Fq "Configuration-only repository" README.md
+          grep -Fq "JAWAHARAH_NUCLEUS_URL=" .env.example
+          grep -Fq "OMNIROUTE_URL=" .env.example
